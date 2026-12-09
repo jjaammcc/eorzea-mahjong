@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>艾歐澤亞雀莊｜FF14 公會麻將賽</title>
+<meta name="description" content="FF14 公會麻將賽的參賽名單、隨機分桌、戰績回報與積分排名。">
+<link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap bar"><a class="brand" href="#top"><span class="crest" aria-hidden="true">雀</span>艾歐澤亞雀莊</a><nav aria-label="站內導覽"><a href="#rounds">賽程</a><a href="#ranking">積分榜</a><a href="#rules">規則</a></nav></div></header>
+<main id="top" class="wrap">
+<section class="hero" aria-labelledby="title">
+<div class="hero-copy"><p class="eyebrow">FINAL FANTASY XIV · 公會活動</p><h1 id="title">艾歐澤亞<br>麻將大會</h1><p id="competitionSummary">隨機分桌・3 輪積分賽</p><div class="hero-actions"><a class="button" href="#roster">管理參賽名單</a><a class="button ghost" href="#ranking">查看積分榜</a></div></div>
+<div class="art" aria-hidden="true"><div class="ring"></div><div class="tile tile-left">一<span>萬</span></div><div class="tile tile-right">七<span>萬</span></div><div class="tile tile-center">發</div></div>
+</section>
+<div class="stats" aria-label="賽事概況"><div><span>參賽人數</span><strong id="people">0</strong></div><div><span>每輪桌數</span><strong id="tables">—</strong></div><div><span>已完成輪次</span><strong id="completed">0 / 3</strong></div></div>
+<div id="notice" role="status" class="notice"></div>
+<div class="board">
+<div class="stack">
+<section class="panel" id="settings"><h2>賽事設定</h2>
+<form id="setup">
+<div class="field"><label for="scoring">計分模式<select id="scoring"><option value="score">名次積分制</option><option value="points">終局點數累計制</option></select></label>
+<label for="roundCount">比賽輪數<input id="roundCount" type="number" min="1" max="9007199254740991" step="1" required></label></div>
+<p id="setupHint" class="muted">首輪抽籤前可調整賽制。</p>
+<div class="controls"><button id="saveSetup">儲存設定</button><button type="button" class="danger" id="resetRounds">重置賽局</button></div>
+</form></section>
+<section class="panel" id="rounds"><h2>賽程與戰績</h2><p class="muted">每輪重新抽籤。所有桌次回報後即可抽下一輪。</p><button id="draw" type="button"></button><div id="schedule"></div></section>
+<section class="panel" id="roster"><h2>參賽名單</h2><p class="muted">首輪抽籤前可調整名單，每 4 人一桌。</p><form id="signup"><label for="name">角色名稱</label><div class="input-row"><input id="name" required maxlength="40" placeholder="輸入角色名稱"><button>加入</button></div></form><ul id="members" class="members"></ul><button type="button" class="danger" id="resetRoster">清空參賽名單</button><p id="emptyRoster" class="muted">目前還沒有參賽者。</p></section>
+</div>
+<div class="stack">
+<section class="panel" id="ranking"><div class="heading"><h2>積分榜</h2><span id="rankStatus" class="tag"></span></div><p class="muted" id="rankEmpty">第一桌回報後，積分榜會自動更新。</p><div class="table-wrap"><table id="leaderboard" hidden><thead><tr><th scope="col">名次</th><th scope="col">角色</th><th scope="col">場次</th><th scope="col">積分</th><th scope="col">一位</th><th scope="col">終局點數</th></tr></thead><tbody id="scores"></tbody></table></div></section>
+<section class="panel" id="rules"><h2>賽事規則</h2><ol class="rules"><li>每桌 4 人，每輪打一場。同一場比賽採用相同的對局模式。</li><li>名次積分制每場依名次給 4、3、2、1 分。總榜依積分、第一名次數、終局點數排序，三項相同則並列。</li><li>終局點數累計制直接加總每場結算點數，負分也計入。累計點數相同則並列。</li><li>每桌指定一人把結算畫面或結果交給主辦，由主辦登錄。</li></ol></section>
+</div>
+</div>
+<footer>FF14 公會自辦活動 · 賽事資料儲存在目前的瀏覽器。</footer>
+</main>
+<dialog id="resetDialog" aria-labelledby="resetTitle"><form id="resetForm">
+<h2 id="resetTitle"></h2><p id="resetDescription" class="muted"></p><p id="resetError" class="error" role="alert"></p>
+<div class="controls"><button type="button" class="ghost" id="cancelReset" autofocus>取消</button><button class="danger" id="confirmReset">確認重置</button></div>
+</form></dialog>
+<dialog id="report" aria-labelledby="reportTitle"><form id="result"><h2 id="reportTitle">回報戰績</h2><p class="muted">依結算名次填入角色與終局點數。</p><div id="fields"></div><p id="reportError" class="error" role="alert"></p><div class="hero-actions"><button>儲存戰績</button><button type="button" class="ghost" id="close">取消</button></div></form></dialog>
+</body></html>
